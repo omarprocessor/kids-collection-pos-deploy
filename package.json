@@ -1,0 +1,39 @@
+{
+  "name": "kids-collection-pos",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\"",
+    "dev:client": "vite --host",
+    "dev:server": "cd server && python3 app.py",
+    "build": "vite build",
+    "build:ops-installers": "bash ops-device-service/packaging/build-installers.sh",
+    "build:all": "npm run build:ops-installers && npm run build",
+    "preview": "vite preview --host",
+    "clear-printer": "python3 scripts/clear-printer-queue.py",
+    "ops-device-service": "python3 scripts/ops-device-service.py",
+    "print-bridge": "npm run ops-device-service",
+    "print-agent": "npm run ops-device-service",
+    "desktop": "cd desktop && python -m kids_pos",
+    "start": "cd server && python3 app.py"
+  },
+  "dependencies": {
+    "@point-of-sale/receipt-printer-encoder": "^3.0.3",
+    "jspdf": "^4.2.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.10",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.2.0",
+    "vite-plugin-pwa": "^0.21.1"
+  }
+}

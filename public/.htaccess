@@ -1,0 +1,20 @@
+# Kids Collection POS — public web root
+Options -Indexes +FollowSymLinks
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # PHP API (fast on LiteSpeed)
+  RewriteRule ^api(?:/(.*))?$ api/index.php [QSA,L]
+  RewriteRule ^ops-local(?:/(.*))?$ api/index.php [QSA,L]
+
+  # Static files (dist symlinks: assets, index.html, sw.js, etc.)
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # SPA client-side routes
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+DirectoryIndex index.html

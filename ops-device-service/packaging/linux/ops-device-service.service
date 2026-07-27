@@ -1,0 +1,29 @@
+[Unit]
+Description=OPS Device Service (printers and POS peripherals)
+Documentation=file:///opt/ops-device-service/README.txt
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ops-device
+Group=ops-device
+SupplementaryGroups=plugdev
+ExecStart=/usr/bin/ops-device-service
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+Environment=OPS_DEVICE_SERVICE_CONFIG=/var/lib/ops-device-service
+Environment=OPS_DEVICE_SERVICE_HOST=127.0.0.1
+Environment=OPS_DEVICE_SERVICE_PORT=9102
+Environment=OPS_DEVICE_SERVICE_TLS_PORT=9103
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ops-device-service
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ops-device-service /var/lib/ops-device-service/certs
+
+[Install]
+WantedBy=multi-user.target

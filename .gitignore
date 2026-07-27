@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+desktop/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+
+# Build / dist
+dist/
+*.egg
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs & local data
+*.log
+server/data/
+*.sqlite
+*.db
+tmp/
+.cache/
+
+# Large local installers (keep latest via build; don't bloat git)
+*.exe
+*.deb
+client/public/ops-installers/*.zip
+client/public/ops-installers/*.exe
+client/public/ops-installers/*.deb
+ops-device-service_*.deb
+ops-device-service-*-setup.exe
+ops-device-service-*-windows.zip
+
+# Screenshots / local notes
+*.png
+!client/public/icons/*.png
+!client/public/images/*.png
+cmderorpath.png
+insatlledopsbutnotconning.png
+win-ops-error.png
+
+# Desktop / recovered scratch
+desktop/.venv/
+recovered-from-transcripts/

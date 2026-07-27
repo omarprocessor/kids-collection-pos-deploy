@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-label="Product placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fce7ef"/>
+      <stop offset="100%" stop-color="#f3d5e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="400" fill="url(#bg)"/>
+  <rect x="70" y="90" width="180" height="200" rx="28" fill="#ffffff" fill-opacity="0.85"/>
+  <path d="M110 150h100v18H110zm0 36h72v14H110zm0 32h88v14H110z" fill="#e06a8b" fill-opacity="0.55"/>
+  <circle cx="160" cy="300" r="22" fill="#e06a8b" fill-opacity="0.35"/>
+  <text x="160" y="360" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#9a4a63" font-weight="700">A &amp; A</text>
+</svg>
