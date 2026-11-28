@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import printerManager from '../printing/PrinterManager';
-import { OPS_INSTALLER_PATH as OPS_DOWNLOAD_URL, OPS_TLS_TRUST_URL } from '../printing/deviceServiceClient';
+import { OPS_INSTALL_PAGE as OPS_DOWNLOAD_URL, OPS_TLS_TRUST_URL } from '../printing/deviceServiceClient';
 
 const STORAGE_KEY = 'pos_printer_config';
 const POLL_CONNECTED_MS = 4000;
