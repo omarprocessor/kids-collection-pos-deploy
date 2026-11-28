@@ -42,9 +42,16 @@ tmp/
 client/public/ops-installers/*.zip
 client/public/ops-installers/*.exe
 client/public/ops-installers/*.deb
+# Keep the current working OPS installers in the repo for hosted downloads
+!client/public/ops-installers/ops-device-service-1.2.0-setup.exe
+!client/public/ops-installers/ops-device-service-1.2.0-windows.zip
+!client/public/ops-installers/ops-device-service_1.2.0_all.deb
 ops-device-service_*.deb
 ops-device-service-*-setup.exe
 ops-device-service-*-windows.zip
+!client/public/ops-installers/ops-device-service-1.2.0-setup.exe
+!client/public/ops-installers/ops-device-service-1.2.0-windows.zip
+!client/public/ops-installers/ops-device-service_1.2.0_all.deb
 
 # Screenshots / local notes
 *.png
@@ -57,3 +64,4 @@ win-ops-error.png
 # Desktop / recovered scratch
 desktop/.venv/
 recovered-from-transcripts/
+.vercel

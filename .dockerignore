@@ -11,6 +11,9 @@ docs
 *.md
 *.deb
 *.exe
+!client/public/ops-installers/ops-device-service-1.2.0-setup.exe
+!client/public/ops-installers/ops-device-service-1.2.0-windows.zip
+!client/public/ops-installers/ops-device-service_1.2.0_all.deb
 *.png
 !client/public/icons/*.png
 !client/public/images/*.png

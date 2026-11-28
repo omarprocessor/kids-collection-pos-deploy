@@ -1,13 +1,13 @@
 {
-  "version": "1.1.10",
+  "version": "1.2.0",
   "linux": {
-    "deb": "ops-device-service_1.1.10_all.deb",
-    "size": 52132
+    "deb": "ops-device-service_1.2.0_all.deb",
+    "size": 56372
   },
   "windows": {
-    "setup_exe": "ops-device-service-1.1.10-setup.exe",
-    "setup_exe_size": 5627295,
-    "zip": "ops-device-service-1.1.10-windows.zip",
-    "zip_size": 7853379
+    "setup_exe": "ops-device-service-1.2.0-setup.exe",
+    "setup_exe_size": 5628449,
+    "zip": "ops-device-service-1.2.0-windows.zip",
+    "zip_size": 7860532
   }
 }

@@ -23,7 +23,8 @@ from routes.ops_device import ops_device_bp
 
 
 def create_app():
-    app = Flask(__name__, static_folder=str(DIST_DIR), static_url_path='')
+    # static_folder=None so SPA routes (/settings, /ops-device-service) are not stolen by Flask static 404s
+    app = Flask(__name__, static_folder=None)
     app.secret_key = os.environ.get('SECRET_KEY', 'kids-collection-pos-dev-key-change-in-prod')
     app.config['SESSION_COOKIE_HTTPONLY'] = True
     app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'

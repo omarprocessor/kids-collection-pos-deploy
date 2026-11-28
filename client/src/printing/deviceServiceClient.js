@@ -4,7 +4,10 @@ const HTTP_BASE = 'http://127.0.0.1:9102';
 const HTTPS_BASE = 'https://127.0.0.1:9103';
 const HEALTH_TIMEOUT_MS = 4000;
 const REQUEST_TIMEOUT_MS = 10000;
-const OPS_INSTALL_PATH = '/ops-device-service';
+/** Working Windows OPS installer (latest packaged build). */
+const OPS_INSTALL_PATH = '/ops-installers/ops-device-service-1.2.0-setup.exe';
+/** Installer hub page (Linux .deb + Windows .exe/.zip). */
+export const OPS_INSTALL_PAGE = '/ops-device-service';
 const TLS_TRUST_URL = `${HTTPS_BASE}/api/v1/health`;
 
 let activeApiBase = `${HTTP_BASE}/api/v1`;
