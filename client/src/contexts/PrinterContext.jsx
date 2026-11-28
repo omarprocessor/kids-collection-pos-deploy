@@ -7,7 +7,7 @@ const POLL_CONNECTED_MS = 4000;
 const POLL_OFFLINE_MS = 4000;
 
 const DEFAULT_CONFIG = {
-  autoPrint: true,
+  autoPrint: false,
   paperWidth: '32',
 };
 
@@ -132,6 +132,16 @@ export function PrinterProvider({ children }) {
     }
   }, [config.paperWidth, defaultPrinterId]);
 
+  const openCashDrawer = useCallback(async () => {
+    setError('');
+    try {
+      return await printerManager.openCashDrawer({ printerId: defaultPrinterId });
+    } catch (err) {
+      setError(err.message || 'Could not open cash drawer');
+      throw err;
+    }
+  }, [defaultPrinterId]);
+
   const printProductLabels = useCallback(async (payload) => {
     setPrinting(true);
     setError('');
@@ -179,6 +189,13 @@ export function PrinterProvider({ children }) {
     return printer;
   }, [refreshService]);
 
+  const addEsp32Printer = useCallback(async ({ url, name }) => {
+    setError('');
+    const printer = await printerManager.addEsp32Printer({ url, name });
+    await refreshService(true);
+    return printer;
+  }, [refreshService]);
+
   const value = useMemo(() => ({
     config,
     serviceConnected,
@@ -204,8 +221,10 @@ export function PrinterProvider({ children }) {
     refreshService,
     setDefaultPrinter,
     addNetworkPrinter,
+    addEsp32Printer,
     printTest,
     printSaleReceipt,
+    openCashDrawer,
     printProductLabels,
     updateConfig,
     setAutoPrint: (val) => updateConfig({ autoPrint: val }),
@@ -214,7 +233,7 @@ export function PrinterProvider({ children }) {
     config, serviceConnected, serviceVersion, connectionMode, requiresLocalOpsInstall,
     isMobileClient, needsTlsTrust, localOpsHint, serviceCompatible, compatibilityMessage, printerCategories, allPrinters,
     status, printing, error, isReady, refreshService, setDefaultPrinter,
-    addNetworkPrinter, printTest, printSaleReceipt, printProductLabels, updateConfig,
+    addNetworkPrinter, addEsp32Printer, printTest, printSaleReceipt, openCashDrawer, printProductLabels, updateConfig,
   ]);
 
   return (

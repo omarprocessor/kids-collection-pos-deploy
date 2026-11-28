@@ -24,17 +24,12 @@ export default function Receipt() {
   const toast = useToast();
   const {
     isReady, printing, printSaleReceipt, error: printerError,
-    isMobileClient, connectionMode, refreshService, setAutoPrint,
+    isMobileClient, connectionMode, refreshService,
   } = usePrinter();
   const [settings, setSettings] = useState(null);
   const [printError, setPrintError] = useState('');
   const printedRef = useRef(false);
   const returningRef = useRef(false);
-
-  // Checkout always wants auto-print — force the setting on
-  useEffect(() => {
-    if (location.state?.autoPrint) setAutoPrint(true);
-  }, [location.state?.autoPrint, setAutoPrint]);
 
   useEffect(() => {
     api.getSettings()
@@ -77,11 +72,10 @@ export default function Receipt() {
     }
   };
 
-  // Auto-print after checkout — do NOT gate on config.autoPrint (checkout always prints)
+  // Optional auto-print after checkout — never blocks starting a new sale
   useEffect(() => {
     if (!lastSale?.sale) return;
     if (location.state?.alreadyPrinted) {
-      // Printed during checkout — return to POS and focus scan
       if (!returningRef.current) {
         printedRef.current = true;
         const t = setTimeout(returnToPos, 700);
@@ -91,27 +85,16 @@ export default function Receipt() {
     }
     if (!location.state?.autoPrint) return;
     if (printedRef.current) return;
-    if (settings === null) return; // wait for settings fetch (may be {})
+    if (settings === null) return;
 
     let cancelled = false;
-    let attempts = 0;
 
     const tryPrint = async () => {
       if (cancelled || printedRef.current) return;
-      attempts += 1;
-
-      // Wait for printer readiness (mobile via server proxy may take a moment)
-      if (!isReady && attempts < 12) {
-        setTimeout(tryPrint, 400);
-        return;
-      }
-
       printedRef.current = true;
       if (!isReady) {
-        toast.error(isMobileClient
-          ? 'Shop printer unavailable — check OPS on the POS computer'
-          : 'Printer not ready — check Settings → Printer');
-        setTimeout(returnToPos, 1400);
+        // Printer optional — return to POS without error spam
+        setTimeout(returnToPos, 600);
         return;
       }
       await runPrint({ auto: true });

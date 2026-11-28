@@ -18,7 +18,7 @@ export default function POSCheckout() {
   const location = useLocation();
   const toast = useToast();
   const { staff } = useAuth();
-  const { isReady, printSaleReceipt, setAutoPrint } = usePrinter();
+  const { isReady, printSaleReceipt, config: printerConfig } = usePrinter();
   const {
     cart, paymentMethod, mpesaCode, delivery, selectedCustomer, totals, taxRate,
     setPaymentMethod, setMpesaCode, setDelivery, setSelectedCustomer, setTaxRate,
@@ -217,11 +217,11 @@ export default function POSCheckout() {
       saveLastSale(salePayload);
       clearCart();
       setCartOpen(false);
-      setAutoPrint(true);
 
-      // Print immediately after checkout (before / while showing receipt)
+      // Printing is optional — only when Settings → Auto-print is on and a printer is ready
+      const wantPrint = !!printerConfig?.autoPrint;
       let printed = false;
-      if (isReady) {
+      if (wantPrint && isReady) {
         try {
           const settingsRes = await api.getSettings().catch(() => ({ settings: {} }));
           await printSaleReceipt({
@@ -234,15 +234,15 @@ export default function POSCheckout() {
           printed = true;
           toast.success('Sale completed — receipt printed');
         } catch (printErr) {
-          toast.error(printErr.message || 'Print failed — you can reprint on the receipt screen');
+          toast.error(printErr.message || 'Sale saved — print failed (you can reprint)');
         }
       } else {
-        toast.success('Sale completed — sending to printer…');
+        toast.success('Sale completed');
       }
 
       navigate('/receipt', {
         state: {
-          autoPrint: !printed, // Receipt page prints if we couldn't print here
+          autoPrint: wantPrint && !printed,
           alreadyPrinted: printed,
         },
       });
