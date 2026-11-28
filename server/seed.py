@@ -62,7 +62,10 @@ def seed_if_empty():
         ('receipt_footer', 'Exchange within 7 days with valid receipt. No refunds.'),
         ('loyalty_rate', '1'),
     ]
-    conn.executemany('INSERT INTO settings (key, value) VALUES (?, ?)', settings)
+    conn.executemany(
+        'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO NOTHING',
+        settings,
+    )
 
     conn.commit()
     conn.close()
