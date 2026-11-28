@@ -35,7 +35,6 @@ export default function POSCheckout() {
   const [checkoutError, setCheckoutError] = useState('');
   const [cartOpen, setCartOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [scannerOpen, setScannerOpen] = useState(false);
   const [scanFeedback, setScanFeedback] = useState(null);
   const [addOpen, setAddOpen] = useState(false);
@@ -437,7 +436,6 @@ export default function POSCheckout() {
 
   return (
     <div className="flex min-h-screen bg-background">
-      {sidebarOpen && <div className="fixed inset-0 bg-black/40 z-40 lg:hidden" onClick={() => setSidebarOpen(false)} />}
       <CustomerPicker open={pickerOpen} onClose={() => setPickerOpen(false)} onSelect={setSelectedCustomer} />
       <BarcodeScanner
         open={scannerOpen}
@@ -460,9 +458,6 @@ export default function POSCheckout() {
 
       <section className="flex-1 flex flex-col min-w-0">
         <header className="sticky top-0 z-30 bg-surface border-b border-outline-variant px-3 sm:px-gutter py-3 sm:py-4 flex items-center gap-2 sm:gap-4">
-          <button type="button" onClick={() => setSidebarOpen(true)} className="p-2 lg:hidden min-h-[44px] min-w-[44px]" aria-label="Menu">
-            <Icon name="menu" />
-          </button>
           <div className="flex-1 relative min-w-0">
             <Icon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" />
             <input
