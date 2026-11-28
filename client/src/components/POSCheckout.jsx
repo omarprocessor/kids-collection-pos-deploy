@@ -544,11 +544,12 @@ export default function POSCheckout() {
         <div className={`fixed inset-y-0 right-0 w-full max-w-md sm:max-w-md bg-surface border-l border-outline-variant z-[70] transition-transform shadow-2xl ${cartOpen ? 'translate-x-0' : 'translate-x-full'}`}>
           {cartPanel}
         </div>
-        <div className="fixed bottom-16 left-0 w-full p-4 z-[65] pb-[calc(1rem+env(safe-area-inset-bottom))]">
+        {/* Sit above MobileNav only — do not extend into the nav (that blocked Settings taps). */}
+        <div className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-0 w-full px-4 pt-2 pb-2 z-[60] pointer-events-none">
           <button
             type="button"
             onClick={() => setCartOpen(true)}
-            className="w-full bg-on-surface text-surface py-4 px-6 rounded-2xl flex items-center justify-between shadow-xl active:scale-[0.98] transition-transform min-h-[56px]"
+            className="pointer-events-auto w-full bg-on-surface text-surface py-4 px-6 rounded-2xl flex items-center justify-between shadow-xl active:scale-[0.98] transition-transform min-h-[56px]"
           >
             <div className="flex items-center gap-3">
               <div className="relative">

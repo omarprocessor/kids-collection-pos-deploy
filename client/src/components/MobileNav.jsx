@@ -16,7 +16,7 @@ export default function MobileNav({ className = '' }) {
   const links = NAV.filter((item) => hasPermission(staff, item.permission));
 
   return (
-    <nav className={`fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant z-50 pb-[env(safe-area-inset-bottom)] ${className}`}>
+    <nav className={`fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant z-[80] pb-[env(safe-area-inset-bottom)] ${className}`}>
       <div className="flex justify-start sm:justify-around items-center h-16 px-1 overflow-x-auto hide-scrollbar gap-0.5">
         {links.map(({ to, icon, label }) => (
           <NavLink
