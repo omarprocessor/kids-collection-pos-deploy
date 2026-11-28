@@ -10,7 +10,8 @@ ROLE_PERMISSIONS = {
     'manager': {
         'pos', 'inventory', 'customers', 'dashboard', 'settings', 'staff', 'sales',
     },
-    'cashier': {'pos', 'customers', 'sales'},
+    # Cashiers can open Settings (printer / OPS install) on phone and desk
+    'cashier': {'pos', 'customers', 'sales', 'settings'},
     'stock': {'inventory', 'pos'},
 }
 

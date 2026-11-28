@@ -10,6 +10,26 @@ const OPS_INSTALL_PATH = '/ops-installers/ops-device-service-1.2.0-setup.exe';
 export const OPS_INSTALL_PAGE = '/ops-device-service';
 const TLS_TRUST_URL = `${HTTPS_BASE}/api/v1/health`;
 
+/** Fetch installer as a blob so the PWA service worker cannot hijack navigation to /pos. */
+export async function downloadOpsInstaller(url = OPS_INSTALL_PATH) {
+  const res = await fetch(url, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`Download failed (${res.status})`);
+  const blob = await res.blob();
+  const filename = (url.split('/').pop() || 'ops-device-service-setup.exe').split('?')[0];
+  const objectUrl = URL.createObjectURL(blob);
+  try {
+    const a = document.createElement('a');
+    a.href = objectUrl;
+    a.download = filename;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  } finally {
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 2000);
+  }
+}
+
 let activeApiBase = `${HTTP_BASE}/api/v1`;
 
 export class DeviceServiceError extends Error {

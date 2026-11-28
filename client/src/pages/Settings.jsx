@@ -7,6 +7,7 @@ import { usePrinter } from '../contexts/PrinterContext';
 import { useToast } from '../contexts/ToastContext';
 import { useAuth } from '../hooks/useAuth';
 import { hasPermission } from '../utils/permissions';
+import { downloadOpsInstaller } from '../printing/deviceServiceClient';
 
 const TABS = [
   { id: 'store', label: 'Store Info', icon: 'storefront' },
@@ -107,6 +108,15 @@ export default function Settings() {
   };
 
   const handleRefreshPrinters = () => refreshService(true);
+
+  const handleDownloadOps = async () => {
+    try {
+      toast.success('Downloading OPS installer…');
+      await downloadOpsInstaller(downloadUrl);
+    } catch (err) {
+      toast.error(err.message || 'Download failed');
+    }
+  };
 
   const handleOpenOpsHealth = () => {
     if (typeof window !== 'undefined') {
@@ -405,12 +415,13 @@ export default function Settings() {
                         </a>
                       )}
                       {requiresLocalOpsInstall && (
-                        <a
-                          href={downloadUrl}
+                        <button
+                          type="button"
+                          onClick={handleDownloadOps}
                           className="inline-flex px-4 py-2 border border-primary text-primary rounded-lg text-xs font-bold hover:bg-primary/5"
                         >
                           Download OPS Device Service
-                        </a>
+                        </button>
                       )}
                       <button
                         type="button"
@@ -429,9 +440,9 @@ export default function Settings() {
               <div className="p-4 rounded-xl text-sm bg-error-container/20 border border-error/30 text-error">
                 <p className="font-bold">Version mismatch</p>
                 <p className="text-xs mt-1">{compatibilityMessage}</p>
-                <a href={downloadUrl} className="inline-block mt-2 text-xs font-bold underline">
+                <button type="button" onClick={handleDownloadOps} className="inline-block mt-2 text-xs font-bold underline text-left">
                   Download updated OPS Device Service
-                </a>
+                </button>
               </div>
             )}
 

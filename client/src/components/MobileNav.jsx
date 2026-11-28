@@ -17,13 +17,13 @@ export default function MobileNav({ className = '' }) {
 
   return (
     <nav className={`fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant z-50 pb-[env(safe-area-inset-bottom)] ${className}`}>
-      <div className="flex justify-around items-center h-16 px-2">
+      <div className="flex justify-start sm:justify-around items-center h-16 px-1 overflow-x-auto hide-scrollbar gap-0.5">
         {links.map(({ to, icon, label }) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] px-2 rounded-lg transition-colors ${
+              `flex flex-col items-center justify-center gap-0.5 min-w-[56px] shrink-0 min-h-[44px] px-2 rounded-lg transition-colors ${
                 isActive ? 'text-primary' : 'text-on-surface-variant'
               }`
             }

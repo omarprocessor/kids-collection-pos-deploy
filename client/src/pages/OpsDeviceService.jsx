@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon';
 import { getOpsDeviceVersion } from '../printing/opsVersion';
+import { downloadOpsInstaller } from '../printing/deviceServiceClient';
 
 const INSTALLER_BASE = '/ops-installers';
 
@@ -72,14 +73,14 @@ export default function OpsDeviceService() {
             <li>Logs: <code className="bg-surface-container px-1 rounded">journalctl -u ops-device-service -f</code></li>
           </ol>
           {debUrl && (
-            <a
-              href={`${INSTALLER_BASE}/${debUrl}`}
-              download
+            <button
+              type="button"
+              onClick={() => downloadOpsInstaller(`${INSTALLER_BASE}/${debUrl}`)}
               className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-xl font-bold text-sm"
             >
               <Icon name="download" size={18} />
               Download .deb (Linux)
-            </a>
+            </button>
           )}
         </section>
 
@@ -110,24 +111,24 @@ export default function OpsDeviceService() {
           </ol>
           <div className="flex flex-wrap gap-3">
             {setupUrl && (
-              <a
-                href={`${INSTALLER_BASE}/${setupUrl}`}
-                download
+              <button
+                type="button"
+                onClick={() => downloadOpsInstaller(`${INSTALLER_BASE}/${setupUrl}`)}
                 className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-xl font-bold text-sm"
               >
                 <Icon name="download" size={18} />
                 Download installer (.exe)
-              </a>
+              </button>
             )}
             {zipUrl && (
-              <a
-                href={`${INSTALLER_BASE}/${zipUrl}`}
-                download
+              <button
+                type="button"
+                onClick={() => downloadOpsInstaller(`${INSTALLER_BASE}/${zipUrl}`)}
                 className="inline-flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-xl font-bold text-sm"
               >
                 <Icon name="folder_zip" size={18} />
                 Download zip (portable)
-              </a>
+              </button>
             )}
           </div>
         </section>
